@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    {% if model_busy %}<meta http-equiv="refresh" content="1">{% endif %}
+    <title>Local agent</title>
+    <link rel="stylesheet" href="{{ vendor_asset('agent-webview', 'app.css') }}">
+</head>
+<body class="agent-panel">
+    <section class="model" aria-labelledby="model-title" aria-busy="{{ 'true' if model_busy else 'false' }}">
+        <h2 id="model-title">Local model</h2>
+        <p id="model-status" role="status">{{ model_message }}</p>
+        {% if percent is not none %}
+        <progress max="100" value="{{ percent }}" aria-label="Model download">{{ percent }}%</progress>
+        {% elif model_busy %}
+        <progress aria-label="Model setup"></progress>
+        {% endif %}
+    </section>
+    <form method="post" action="/api/agent/run" target="_top">
+        <label for="goal">URL for the agent</label>
+        <input type="hidden" name="token" value="{{ token }}">
+        <input id="goal" name="value" inputmode="url" type="url" maxlength="4096" required placeholder="https://example.com"{% if not ready or busy %} disabled{% endif %}>
+        <button id="run" class="primary"{% if not ready or busy %} disabled{% endif %}>Run agent</button>
+    </form>
+</body>
+</html>

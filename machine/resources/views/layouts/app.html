@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if refresh %}<meta http-equiv="refresh" content="1">{% endif %}
+    <title>Agent WebView</title>
+    <link rel="stylesheet" href="{{ vendor_asset('agent-webview', 'app.css') }}">
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>
+

@@ -1,0 +1,29 @@
+{% extends "agent-webview::layouts.app" %}
+{% block content %}
+<header class="masthead"><h1>Agent WebView</h1></header>
+<main>
+    <aside><iframe id="agent-panel" title="Local agent" src="/agent-panel"></iframe></aside>
+    <section class="browser" aria-label="Internal browser">
+        <header class="window-heading">
+            <h2>Browser</h2>
+            <form method="post" action="/api/browser/clear">
+                <input type="hidden" name="token" value="{{ token }}">
+                <button id="home"{% if not external or busy %} disabled{% endif %}>Clear</button>
+            </form>
+        </header>
+        <form method="post" action="/api/browser/open">
+            <input type="hidden" name="token" value="{{ token }}">
+            <label for="url">Website URL</label>
+            <div class="address">
+                <input id="url" name="value" value="{{ url }}" placeholder="https://example.com" inputmode="url" type="url" required maxlength="4096">
+                <button id="open"{% if busy %} disabled{% endif %}>Open</button>
+            </div>
+        </form>
+        <p id="browser-status" role="status"{% if status_error|default(false) %} class="error"{% endif %}>{{ status }}</p>
+        {% include "agent-webview::components.native-webview" %}
+    </section>
+</main>
+{% endblock %}
+
+
+

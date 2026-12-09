@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+:root { color: #24291f; background: #f9f7f1; font: 16px/1.5 system-ui, sans-serif; }
+body { margin: 0; }
+.masthead { padding: 17px 24px; height: 79px; border-bottom: 1px solid #cec9b9; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.masthead span { font-size: .85rem; text-align: right; }
+h1 { margin: 0; font: 500 2.5rem/1 Georgia, serif; letter-spacing: -.02em; }
+h2 { font-size: 1rem; margin: 0; }
+main { display: grid; grid-template-columns: minmax(225px, 1fr) minmax(0, 2fr); height: calc(100dvh - 79px); gap: 24px; padding: 18px 24px; }
+.browser { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+aside { overflow: auto; }
+form { margin: 0; }
+.agent-panel form { display: grid; gap: 8px; justify-items: start; margin: .7rem 0 1.3rem; }
+label { font-weight: 650; font-size: .9rem; }
+button, input { font: inherit; color: inherit; border: 1px solid #a49e8d; border-radius: 0; background: #fffdf7; }
+button { min-height: 36px; padding: 4px 12px; cursor: pointer; }
+button:hover:enabled { background: #eceee3; }
+button:disabled { opacity: .55; cursor: default; }
+button.primary { background: #344b3b; color: white; border-color: #344b3b; }
+button.primary:hover:enabled { background: #263b2d; }
+input { width: 100%; min-height: 36px; padding: 4px 10px; }
+:focus-visible { outline: 2px solid #356749; outline-offset: 2px; }
+::selection { background: #dbe6d6; }
+.window-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.browser > form { margin-top: 5px; }
+.address { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+#browser-status { margin: 4px 0 0; color: #505749; font-size: .84rem; }
+#viewport { flex: 1; min-height: 0; margin-top: 12px; padding: 18px; overflow: auto; border: 1px solid #a49e8d; background: #fffdf7; }
+#viewport h2 { font: 500 1.85rem/1.15 Georgia, serif; }
+
+
+.model p, .empty { color: #505749; margin: .35rem 0; }
+.model progress { display: block; width: 100%; margin-top: .45rem; accent-color: #344b3b; }
+
+#agent-panel { width: 100%; min-height: 280px; border: 0; }
+.agent-panel { padding-right: 4px; }
+
+
+#browser-status.error { color: #982d22; }
+
